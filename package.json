@@ -11,6 +11,7 @@
     "test": "node --test --experimental-strip-types src/api.test.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "motion": "^14.0.0",
     "ogl": "^1.0.11",
     "peerjs": "^1.5.5",
