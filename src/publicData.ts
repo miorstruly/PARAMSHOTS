@@ -113,8 +113,8 @@ export function buildPlans(devices: SiteDevice[]): Plan[] {
   const standardAt = list.findIndex((a) => a.label.toLowerCase() === "standard");
   const highlightAt = standardAt >= 0 ? standardAt : list.length === 3 ? 1 : -1;
   return list.map((a, i) => {
-    // The handling fee is never shown as a fixed amount: it depends on the meet-up location or the delivery fee.
-    const fee = a.feeHi === 0 ? "Free handling fee" : "Handling fee depending on meet-up location or delivery";
+    // Every plan shows the same handling fee note and never an amount: it depends on the meet-up location or the delivery.
+    const fee = "Handling fee depending on meet-up location or delivery";
     return {
       name: a.label,
       price: peso(a.lo),

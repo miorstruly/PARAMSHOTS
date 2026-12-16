@@ -24,12 +24,14 @@ type BranchFilterProps = {
   /** Accessible name for the group, e.g. "Filter phones by branch". */
   label: string;
   className?: string;
+  /** Show the "All" choice (default). Turn off when only one branch can be shown at a time. */
+  showAll?: boolean;
 };
 
 /** Pill-style branch filter. "All" is the default. Hidden when there is nothing to choose between. */
-export function BranchFilter({ branches, value, onChange, label, className }: BranchFilterProps) {
+export function BranchFilter({ branches, value, onChange, label, className, showAll = true }: BranchFilterProps) {
   if (branches.length < 2) return null;
-  const options = [ALL_BRANCHES, ...branches];
+  const options = showAll ? [ALL_BRANCHES, ...branches] : branches;
   return (
     <div
       role="radiogroup"

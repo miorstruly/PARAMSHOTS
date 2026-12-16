@@ -45,18 +45,6 @@ export function calendarForBranch(branch: string): string {
   return BRANCH_CALENDARS[branch]?.toString() ?? "";
 }
 
-/** One calendar showing every branch's calendar together (Google lets one embed hold several calendars). */
-export function calendarForAllBranches(): string {
-  const urls = Object.values(BRANCH_CALENDARS).filter((u): u is URL => !!u);
-  if (urls.length === 0) return CALENDAR_EMBED_URL;
-  const combined = new URL((MAIN_CALENDAR ?? urls[0]).toString());
-  const sources = new Set<string>();
-  for (const u of urls) for (const s of u.searchParams.getAll("src")) sources.add(s);
-  combined.searchParams.delete("src");
-  for (const s of sources) combined.searchParams.append("src", s);
-  return combined.toString();
-}
-
 /** Supabase project address (https only). Public by design: the anon key can only call the read-only functions public_devices and public_reviews. */
 export const SUPABASE_URL = (() => {
   const raw = (import.meta.env.VITE_SUPABASE_URL ?? "").trim();

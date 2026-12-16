@@ -28,7 +28,7 @@ import type { Concert } from "./api";
 import { usePublicData } from "./usePublicData";
 import { metaFor } from "./deviceMeta";
 import { BookingChooserProvider, useBookingChooser } from "./BookingChooser";
-import { DISPLAY_ORDER, branchLabel, displayRank, formUrlFor } from "./branches";
+import { BRANCHES, DISPLAY_ORDER, branchLabel, displayRank, formUrlFor } from "./branches";
 import { ALL_BRANCHES, BranchFilter, branchOptions } from "./BranchFilter";
 import MessengerButton from "./MessengerButton";
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./seo";
@@ -346,9 +346,29 @@ function getTodayISO() {
 }
 
 
-const FAQ_FORM_URL = "https://forms.gle/QfSgjXxr6E1aDgW38";
+const FAQ_MESSENGER_URL = "https://www.facebook.com/profile.php?id=61578515921428";
 const faqList = "list-disc space-y-1 pl-5";
 const strong = "text-white";
+const faqLink = "font-semibold text-white underline underline-offset-2";
+
+/** One booking Google Form per branch (the links come from branches.ts). */
+function FormLinks({ intro }: { intro: string }) {
+  return (
+    <div className="space-y-2">
+      <p>{intro}</p>
+      <ul className={faqList}>
+        {BRANCHES.map((b) => (
+          <li key={b.name}>
+            <strong className={strong}>{b.name}:</strong>{" "}
+            <a href={b.url} target="_blank" rel="noopener noreferrer" className={faqLink}>
+              {b.url}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 type Lang = "en" | "tl";
 type FaqItem = {
@@ -363,13 +383,13 @@ const faqs: FaqItem[] = [
     a: {
       en: (
         <div className="space-y-3">
-          <p>The longer you rent, the lower the daily rate:</p>
+          <p>The longer you rent, the lower the daily rate. A handling fee applies to every plan, depending on your meet-up location or delivery.</p>
           <ul className={faqList}>
             <li>
-              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days). A handling fee applies, depending on your meet-up location or delivery.
+              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days).
             </li>
             <li>
-              <strong className={strong}>Standard – ₱2,000/day</strong> (3–5 days) | Best Value. Includes everything in Premium, plus priority booking, free handling fee, and extended support hours.
+              <strong className={strong}>Standard – ₱2,000/day</strong> (3–5 days) | Best Value. Includes everything in Premium, plus priority booking and extended support hours.
             </li>
             <li>
               <strong className={strong}>Long Rent – ₱1,500/day</strong> (6+ days). Includes everything in Standard, plus greater savings and our lowest daily rate.
@@ -379,14 +399,14 @@ const faqs: FaqItem[] = [
       ),
       tl: (
         <div className="space-y-3">
-          <p>Mas mura po ang per-day rate kapag mas matagal ang rental:</p>
+          <p>Mas mura po ang per-day rate kapag mas matagal ang rental. May handling fee po sa bawat plan, depende sa meet-up location o delivery.</p>
           <ul className={faqList}>
             <li>
-              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days). May handling fee po, depende sa meet-up location o delivery.
+              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days).
             </li>
             <li>
               <strong className={strong}>Standard – ₱2,000/day</strong> (3–5 days) – Best Value. Kasama ang lahat ng
-              nasa Premium, plus priority booking, libreng handling fee, at extended support hours.
+              nasa Premium, plus priority booking at extended support hours.
             </li>
             <li>
               <strong className={strong}>Long Rent – ₱1,500/day</strong> (6+ days). Kasama ang lahat ng nasa Standard,
@@ -407,8 +427,18 @@ const faqs: FaqItem[] = [
   {
     q: { en: "What's included in the rental?", tl: "Ano po ang kasama o inclusions?" },
     a: {
-      en: "Every rental comes with a case with strap, powerbank, mini fan, USB A to Type C adapter, charger, and pouch. It's ready to use as soon as you pick it up!",
-      tl: "Kasama po ang case with strap, powerbank, mini fan, USB A to Type C adapter, charger, at pouch. Ready na po agad gamitin pagkakuha ninyo!",
+      en: (
+        <p>
+          The inclusions depend on the branch you rent from. Please check the phone card for your branch in the{" "}
+          <a href="#phones" className={faqLink}>Our Devices</a> section for the exact list. Your phone is ready to use as soon as you pick it up or receive it!
+        </p>
+      ),
+      tl: (
+        <p>
+          Depende po sa branch ang inclusions. Pakitingnan po ang phone card ng branch ninyo sa{" "}
+          <a href="#phones" className={faqLink}>Our Devices</a> section para sa exact na listahan. Ready na po agad gamitin ang phone pagkakuha o pagtanggap ninyo!
+        </p>
+      ),
     },
   },
   {
@@ -534,34 +564,8 @@ const faqs: FaqItem[] = [
   {
     q: { en: "Where can I find the Google Form link?", tl: "Saan po ang Google Form link?" },
     a: {
-      en: (
-        <p>
-          Here's the link:{" "}
-          <a
-            href={FAQ_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-white underline underline-offset-2"
-          >
-            {FAQ_FORM_URL}
-          </a>
-          . Thank you!
-        </p>
-      ),
-      tl: (
-        <p>
-          Narito po ang link:{" "}
-          <a
-            href={FAQ_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-white underline underline-offset-2"
-          >
-            {FAQ_FORM_URL}
-          </a>
-          . Salamat po!
-        </p>
-      ),
+      en: <FormLinks intro="Each branch has its own Google Form. Choose the branch you want to rent from, or tap Book This Phone on that branch's phone card. Thank you!" />,
+      tl: <FormLinks intro="May sariling Google Form po ang bawat branch. Piliin po ang branch na gusto ninyong pag-rentahan, o i-tap ang Book This Phone sa phone card ng branch na iyon. Salamat po!" />,
     },
   },
   {
@@ -594,8 +598,8 @@ const faqs: FaqItem[] = [
       tl: "Pwede po ba ang meet-up, at may handling fee po ba?",
     },
     a: {
-      en: "Yes! Meet-up is available at all our branches (Pampanga, Laguna and Manila). For rentals lasting 1–2 days, a handling fee applies, depending on your meet-up location or, for Laguna, the delivery. We'll confirm the exact amount when you book. The handling fee is free for rentals of 3 days or more.",
-      tl: "Opo, available po ang meet-up sa lahat ng branch namin (Pampanga, Laguna at Manila). Para sa 1–2 days na rental, may handling fee po, depende sa meet-up location o, sa Laguna, sa delivery. Kokumpirmahin po namin ang exact amount kapag nag-book kayo. Libre na po ang handling fee kapag 3 days pataas.",
+      en: "Yes! Meet-up is available at all our branches (Pampanga, Laguna and Manila). A handling fee applies to every rental, depending on your meet-up location or, for Laguna, the delivery. We'll confirm the exact amount when you book.",
+      tl: "Opo, available po ang meet-up sa lahat ng branch namin (Pampanga, Laguna at Manila). May handling fee po sa bawat rental, depende sa meet-up location o, sa Laguna, sa delivery. Kokumpirmahin po namin ang exact amount kapag nag-book kayo.",
     },
   },
   {
@@ -711,8 +715,20 @@ const faqs: FaqItem[] = [
   {
     q: { en: "Do you offer any discounts?", tl: "May discount po ba?" },
     a: {
-      en: "Yes! You'll get a ₱200 rebate after giving us your feedback following your rental. Thank you for your support!",
-      tl: "Opo! Makakakuha po kayo ng ₱200 rebate kapag nag-iwan kayo ng feedback pagkatapos ng rental ninyo. Salamat po sa suporta!",
+      en: (
+        <p>
+          Promos and discounts may come up from time to time. Please{" "}
+          <a href={FAQ_MESSENGER_URL} target="_blank" rel="noopener noreferrer" className={faqLink}>ask us on Messenger</a>{" "}
+          if there are any ongoing promos or discounts. Thank you for your support!
+        </p>
+      ),
+      tl: (
+        <p>
+          Paminsan-minsan po ay may promos at discounts. Magtanong lang po sa amin{" "}
+          <a href={FAQ_MESSENGER_URL} target="_blank" rel="noopener noreferrer" className={faqLink}>sa Messenger</a>{" "}
+          kung may ongoing promos o discounts. Salamat po sa suporta!
+        </p>
+      ),
     },
   },
   {
@@ -1197,11 +1213,6 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
           focusAllAfterCycle
         />
       </h2>
-
-      <p className="mt-3 max-w-xl text-sm leading-6 text-[#6b7280]">
-        Heading to a concert soon? Get a flagship phone and capture every
-        moment in stunning detail.
-      </p>
     </div>
 
     {/* Portrait card carousel: centre card is larger, outlined in white, and sits on top.
@@ -1703,7 +1714,7 @@ className="group relative flex h-10 w-10 items-center justify-center rounded-ful
 
 {/* TikTok */}
 <a
-  href="https://www.tiktok.com/@paramshots_pampanga"
+  href="https://www.tiktok.com/@paramshots"
   target="_blank"
   rel="noopener noreferrer"
   aria-label="TikTok"

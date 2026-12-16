@@ -26,7 +26,7 @@ const SECTIONS: Section[] = [
       "A ₱2,000 refundable security deposit is required. It is returned in full after the unit and all accessories have been returned safely and in their original condition.",
       "Rental rates follow the plan that applies to your rental length, as shown in the Pricing section of our website.",
       "We have three branches: Guagua, Pampanga (main branch), Cabuyao, Laguna, and Taguig, Manila. Choose your branch when you book. Availability is checked per branch.",
-      "A handling fee may apply, depending on the plan shown in the Pricing section. It depends on the meet-up location or, for Laguna deliveries, the delivery. We will tell you the exact amount before you pay your down payment.",
+      "A handling fee applies to every plan. It depends on the meet-up location or, for Laguna deliveries, the delivery. We will tell you the exact amount before you pay your down payment.",
     ],
   },
   {

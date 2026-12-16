@@ -32,7 +32,7 @@ test("buildPlans reads rates and handling fees from the data", () => {
     ["Premium", "₱2,500", "1–2 days", false], ["Standard", "₱2,000", "3–5 days", true], ["Long Rent", "₱1,500", "6+ days", false],
   ]);
   assert.ok(plans[0].features.includes("Handling fee depending on meet-up location or delivery"));
-  assert.ok(plans[1].features.includes("Free handling fee"));
+  assert.ok(plans[1].features.includes("Handling fee depending on meet-up location or delivery"));
 });
 
 test("buildPlans shows 'from' when devices price a range differently", () => {

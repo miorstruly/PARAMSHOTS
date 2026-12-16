@@ -1,17 +1,16 @@
 import { useState } from "react";
-import { calendarForAllBranches, calendarForBranch } from "./config";
+import { calendarForBranch } from "./config";
 import { DISPLAY_ORDER } from "./branches";
-import { ALL_BRANCHES, BranchFilter } from "./BranchFilter";
+import { BranchFilter } from "./BranchFilter";
 
 /**
- * Landing-page availability section, with a branch filter ("All" is the default).
+ * Landing-page availability section with one calendar per branch (no "All" view).
  * Each branch has its own Google Calendar (see config.ts); a branch without one falls back to the main calendar.
- * "All" shows every branch's calendar together.
  */
 export default function AvailabilityCalendar() {
-  const [branch, setBranch] = useState(ALL_BRANCHES);
-  const src = branch === ALL_BRANCHES ? calendarForAllBranches() : calendarForBranch(branch);
-  const scope = branch === ALL_BRANCHES ? "all branches" : `${branch} branch`;
+  const [branch, setBranch] = useState<string>(DISPLAY_ORDER[0]); // the main branch first
+  const src = calendarForBranch(branch);
+  const scope = `${branch} branch`;
 
   return (
     <section id="availability" aria-labelledby="availability-heading" className="relative z-10 mx-auto max-w-5xl px-5 py-12 md:py-20">
@@ -23,7 +22,7 @@ export default function AvailabilityCalendar() {
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#6b7280]">
           Check the calendar for dates that may already be booked. Availability is confirmed by ParamShots before your booking is finalized.
         </p>
-        <BranchFilter className="mt-6" label="Filter availability by branch" branches={[...DISPLAY_ORDER]} value={branch} onChange={setBranch} />
+        <BranchFilter className="mt-6" label="Filter availability by branch" branches={[...DISPLAY_ORDER]} value={branch} onChange={setBranch} showAll={false} />
       </div>
 
       {src ? (
