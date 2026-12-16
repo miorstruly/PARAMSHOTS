@@ -17,7 +17,7 @@ import TrueFocus from "./TrueFocus";
 import { FloatingNavbar } from "./FloatingNavbar";
 import { MotionAccordion } from "./MotionAccordion";
 import { KineticTextReveal } from "./KineticTextReveal";
-import { ReviewsScrollSplit } from "./ReviewsScrollSplit";
+import { ReviewsMomentumRing } from "./ReviewsMomentumRing";
 import ScrollSection from "./ScrollSection";
 import FileTransfer from "./FileTransfer";
 import TransferShowcase from "./TransferShowcase";
@@ -1561,11 +1561,10 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
 
   </div>
 
-  {/* Scroll-driven split + flip: the image splits into cards that flip to reveal Instagram-style reviews */}
+  {/* Momentum Ring: Instagram-style reviews on a 3D ring that blurs as it spins and clicks into place */}
   {reviews.status === "ready" && reviews.data.length > 0 ? (
-  <ReviewsScrollSplit
+  <ReviewsMomentumRing
     reviews={reviews.data}
-    imageSrc={heroBg}
     outro={
       <>
         Loved your rental?{" "}
