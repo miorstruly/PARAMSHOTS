@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import logo from "./assets/logo.png";
 import heroBg from "./assets/hero-bg.jpg";
-import ip17pm from "./assets/ip17pm.webp";
 import qrcode from "./assets/qrcode.jpg";
 import React from "react";
 import PrivacyPolicy from "./PrivacyPolicy";
@@ -26,6 +25,8 @@ import SiteButton from "./SiteButton";
 import { WebGLErrorBoundary } from "./WebGLErrorBoundary";
 import AvailabilityCalendar from "./AvailabilityCalendar";
 import type { Concert } from "./api";
+import { usePublicData } from "./usePublicData";
+import { metaFor } from "./deviceMeta";
 import MessengerButton from "./MessengerButton";
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./seo";
 import concert2 from "./assets/concert-2.jpg";
@@ -56,67 +57,8 @@ import concert24 from "./assets/concert-24.jpg";
 import concert25 from "./assets/concert-25.jpg";
 import concert26 from "./assets/concert-26.jpg";
 import concert27 from "./assets/concert-27.png";
-import cr1 from "./assets/CR-1.jpg";
-import cr2 from "./assets/CR-2.jpg";
-import cr3 from "./assets/CR-3.jpg";
 
 const BOOKING_URL = "https://forms.gle/xHEx2SGExf2bYBoQ6";
-
-const phones = [
-  {
-    id: 1,
-    name: "iPhone 17 Pro Max",
-    storage: "256GB",
-    color: "Silver",
-    image: ip17pm,
-    badge: "Most Popular",
-    cameras: ["Triple 48MP Rear Camera","18MP Center Stage Front Camera", "Up to 4K Dolby Vision recording at 60 fps"],
-    specs: ["6.9\" Super Retina XDR", "A19 Pro Chip", "Pro Camera System", "USB-C"],
-    Inclusions: ["Case with Strap", "Powerbank", "Mini Fan", "USB A to Type C adapter", "Charger", "Pouch"],
-  },
-
-];
-
-const pricingPlans = [
-  {
-    name: "Premium",
-    price: "₱2,500",
-    per: "per day",
-    duration: "1–2 days",
-    highlight: false,
-    features: [
-      "Full device access",
-      "Accessories included",
-      "Messenger support",
-      "Additional ₱300 handling fee",
-    ],
-  },
-  {
-    name: "Standard",
-    price: "₱2,000",
-    per: "per day",
-    duration: "3–5 days",
-    highlight: true,
-    features: [
-      "Everything in Premium",
-      "Priority booking",
-      "Free handling fee",
-      "Extended support hours",
-    ],
-  },
-  {
-    name: "Long Rent",
-    price: "₱1,500",
-    per: "per day",
-    duration: "6+ days",
-    highlight: false,
-    features: [
-      "Everything in Standard",
-      "Bigger Discount",
-      "Best value rate",
-    ],
-  },
-];
 
 const requirements = [
   { icon: "id", title: "Valid Government ID", desc: "Two (2) valid IDs, at least one of which is government-issued. A selfie with your government ID is important." },
@@ -402,31 +344,6 @@ function getTodayISO() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
-
-const reviews = [
-  {
-    name: "J.C Santos",
-    role: "Cup of Joe Concert",
-    stars: 5,
-    image: cr1,
-    quote: "10/10 experience, super smooth ng transaction, mabilis mag reply and very mabait kausap. Maayos and legit talaga yung phone, walang naging problem at all🫶🏻 thank u ulit, would definitely rent again!!",
-  },
-    {
-    name: "D. Buzon",
-    role: "EXO Concert Day 1",
-    stars: 5,
-    image: cr2,
-    quote: "First time kong mag-rent ng phone and super worth it! Sobrang linaw ng camera, ang ganda ng quality ng photos and videos parang sariling phone mo lang gamitin. Smooth din yung performance, walang lag, kaya perfect for travel, concerts, or special events. Madali kausap yung owner, responsive, at hassle free ang buong process from pickup to return. Well taken care of din yung phone. Highly recommended if gusto mo ng high-quality photos and videos without buying a new phone. Sulit na sulit! 📱✨ till next time po.",
-  },
-  {
-    name: "N.M Alvarado",
-    role: "EXO Concert Day 2",
-    stars: 5,
-    image: cr3,
-    quote: "Sobrang ganda ng quality ng phone, perfect for taking fancams sa concerts at pati na rin sa aesthetic travel photos and videos. It’s definitely a great phone for capturing once-in-a-lifetime moments. Complete rin ang accessories, and very accommodating ang owner. Kapag may concern ka, ready siyang mag-assist, at sobrang bait pa. Halatang well taken care of talaga yung phone.Na-zoom ko pa yung EXO kahit medyo malayo ang seat ko, and the quality didn’t disappoint. 🥹🫶🏼 Highly recommended!",
-  }
-
-];
 
 const FAQ_FORM_URL = "https://forms.gle/QfSgjXxr6E1aDgW38";
 const faqList = "list-disc space-y-1 pl-5";
@@ -857,6 +774,15 @@ function FaqSection() {
 
 
 
+/** Placeholder shown instead of a database-driven section while it loads, if it fails, or if the database has nothing to show. */
+function DataNotice({ state, empty }: { state: "loading" | "error" | "ready"; empty: string }) {
+  return (
+    <div role={state === "error" ? "alert" : "status"} className="rounded-2xl border border-dashed border-[#e5e7eb] bg-white px-6 py-12 text-center text-sm text-[#6b7280] md:col-span-full">
+      {state === "loading" ? "Loading…" : state === "error" ? "We couldn’t load this right now. Please refresh the page, or message us on Messenger." : empty}
+    </div>
+  );
+}
+
 function CheckIcon() {
   return (
     <svg className="w-4 h-4 text-[#7A0000] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -1117,6 +1043,7 @@ const [concerts] = useState<Concert[]>(() => {
   });
 });
 const isCompact = useCompactTouch();
+const { devices, plans, reviews } = usePublicData();
 const [carouselRef, carouselW] = useElementWidth<HTMLDivElement>();
 const touchStartX = useRef<number | null>(null);
 // Carousel geometry, computed from the real width of the carousel
@@ -1172,7 +1099,9 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
           </h2>
         </div>
         <div className="grid md:grid-cols-3 gap-5">
-          {pricingPlans.map((plan) => {
+          {plans.status !== "ready" || plans.data.length === 0 ? (
+            <DataNotice state={plans.status} empty="Rates are being updated. Please message us on Messenger for the latest prices." />
+          ) : plans.data.map((plan) => {
             const cardClass = `rounded-2xl border px-7 py-10 md:py-12 md:min-h-[32rem] flex flex-col ${
               plan.highlight
                 ? "bg-[#7A0000] border-[#7A0000] text-white shadow-xl hover:shadow-2xl"
@@ -1427,32 +1356,40 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {phones.map((phone) => (
-              <div key={phone.id} className="rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
+            {devices.status !== "ready" || devices.data.length === 0 ? (
+              <DataNotice state={devices.status} empty="No phones are available to book right now. Please check back soon." />
+            ) : devices.data.map((phone) => {
+              const meta = metaFor(phone.name);
+              return (
+              <div key={phone.key} className="rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
                 <div className="relative aspect-[4/3] bg-gray-50 overflow-hidden">
-                  <img src={phone.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" />
-                  <span className="absolute top-3 left-3 bg-[#7A0000] text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    {phone.badge}
-                  </span>
+                  <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" />
+                  {meta.badge && (
+                    <span className="absolute top-3 left-3 bg-[#7A0000] text-white text-xs font-semibold px-3 py-1 rounded-full">
+                      {meta.badge}
+                    </span>
+                  )}
                 </div>
                 <div className="p-6">
                   <div className="mb-1">
                     <h3 className="text-xl font-bold" style={{ fontFamily: "Manrope, sans-serif" }}>{phone.name}</h3>
                     <p className="text-sm text-[#6b7280]">{phone.storage} · {phone.color}</p>
+                    {phone.branches.length > 0 && <p className="mt-0.5 text-xs text-[#9ca3af]">Available at {phone.branches.join(", ")}</p>}
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3 my-5">
-                    {phone.cameras.map((s) => (
+                  <div className={meta.cameras.length > 0 ? "grid grid-cols-3 gap-3 my-5" : "my-2"}>
+                    {meta.cameras.map((s) => (
                       <div key={s} className="text-xs text-[#4b5563] bg-[#f9fafb] rounded-lg px-3 py-2 border border-[#f3f4f6]">{s}</div>
                     ))}
                   </div>
 
+                  {phone.inclusions.length > 0 && (
                   <div className="mb-5 flex flex-col gap-1.5">
                     <h3 className="font-bold text-lg mb-1 text-[#7A0000]" style={{ fontFamily: "Manrope, sans-serif" }}>
               Inclusions:
             </h3>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
-                    {phone.Inclusions.map((f) => (
+                    {phone.inclusions.map((f) => (
                       <div key={f} className="flex items-start grid-cols-2 gap-2 text-sm text-[#374151]">
                         <CheckIcon />
                         <span>{f}</span>
@@ -1460,6 +1397,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                     ))}
                     </div>
                   </div>
+                  )}
 
                   <SiteButton
                     as="a"
@@ -1473,7 +1411,8 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                   </SiteButton>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1624,8 +1563,9 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
   </div>
 
   {/* Scroll-driven split + flip: the image splits into cards that flip to reveal Instagram-style reviews */}
+  {reviews.status === "ready" && reviews.data.length > 0 ? (
   <ReviewsScrollSplit
-    reviews={reviews}
+    reviews={reviews.data}
     imageSrc={heroBg}
     outro={
       <>
@@ -1634,6 +1574,11 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
       </>
     }
   />
+  ) : (
+    <div className="mx-auto max-w-6xl px-5 py-16 text-center text-sm text-[#6b7280]" style={{ minHeight: "16rem" }}>
+      {reviews.status === "ready" ? "Renter reviews are coming soon." : ""}
+    </div>
+  )}
 </section>
 
       {/* FAQ */}

@@ -26,3 +26,15 @@ export const CALENDAR_EMBED_URL = (() => {
     return "";
   }
 })();
+
+/** Supabase project address (https only). Public by design: the anon key can only call the read-only functions public_devices and public_reviews. */
+export const SUPABASE_URL = (() => {
+  const raw = (import.meta.env.VITE_SUPABASE_URL ?? "").trim();
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" ? url.origin : "";
+  } catch {
+    return "";
+  }
+})();
+export const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY ?? "").trim();

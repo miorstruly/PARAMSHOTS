@@ -9,6 +9,8 @@ import {
 } from "motion/react";
 
 export type Review = {
+  /** Stable key. Falls back to the name. */
+  id?: string;
   name: string;
   role: string;
   stars: number;
@@ -159,7 +161,7 @@ export function InstagramPost({
         {review.image ? (
           <img
             src={review.image}
-            alt={`Photo shared by ${review.name}, a ParamShots renter, after renting a phone for ${review.role}`}
+            alt={`Photo shared by ${review.name}, a ParamShots renter, with their review`}
             className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
           />
         ) : (
@@ -261,7 +263,7 @@ function StackedPosts({ reviews }: { reviews: Review[] }) {
     <div className="mx-auto flex max-w-sm flex-col gap-6 pb-10 pt-8">
       {reviews.map((review) => (
         <motion.div
-          key={review.name}
+          key={review.id ?? review.name}
           initial={reduceMotion ? false : { opacity: 0, y: 48, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -341,7 +343,7 @@ function ScrollSplit({ reviews, imageSrc, outro }: ReviewsScrollSplitProps) {
             const last = i === n - 1;
             return (
               <motion.div
-                key={review.name}
+                key={review.id ?? review.name}
                 className="relative h-full flex-1"
                 style={{
                   x: first ? leftX : last ? rightX : 0,

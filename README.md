@@ -1,6 +1,8 @@
 # ParamShots — Phone Rental Site
 
-React 19 + Vite + TypeScript + Tailwind v4. A static front end with no database and no server of its own:
+React 19 + Vite + TypeScript + Tailwind v4. A static front end. Devices, pricing and reviews are read live from Supabase; there is no server of its own:
+
+- **Devices, pricing, inclusions, reviews** → Supabase functions `public_devices()` and `public_reviews()` (`supabase/migrations/20261216020000_public_site_data.sql`). Edit them in the admin app; the site updates on the next page load. Photos and camera chips for a new phone model go in `src/deviceMeta.ts`.
 
 - **Booking** → Google Form links (`BOOKING_URL`, `FAQ_FORM_URL` in `src/App.tsx`).
 - **Support** → Messenger button (`src/MessengerButton.tsx`).
@@ -24,13 +26,14 @@ All `VITE_*` values are public, so never put secrets in them.
 | Variable | Purpose |
 | --- | --- |
 | `VITE_SITE_URL` | Live site address. Enables canonical link, share image URL, structured data, `sitemap.xml`, `robots.txt`. |
+| `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | Supabase project address and public anon key (read-only functions only). |
 | `VITE_GOOGLE_CALENDAR_EMBED_URL` | Optional public Google Calendar for the Availability section. |
 
 ## Checks
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # unit tests for the concert validator (Node built-in runner)
+npm test            # unit tests for the concert validator and the database-to-site mapping (Node built-in runner)
 npm run build       # production build -> dist/
 ```
 
