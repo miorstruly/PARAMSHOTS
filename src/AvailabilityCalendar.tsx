@@ -1,12 +1,18 @@
-import { CALENDAR_EMBED_URL } from "./config";
-import SiteButton from "./SiteButton";
+import { useState } from "react";
+import { calendarForAllBranches, calendarForBranch } from "./config";
+import { DISPLAY_ORDER } from "./branches";
+import { ALL_BRANCHES, BranchFilter } from "./BranchFilter";
 
 /**
- * Landing-page availability section.
- * Shows the public Google Calendar when VITE_GOOGLE_CALENDAR_EMBED_URL is configured;
- * otherwise displays a helpful setup message instead of hiding the section.
+ * Landing-page availability section, with a branch filter ("All" is the default).
+ * Each branch has its own Google Calendar (see config.ts); a branch without one falls back to the main calendar.
+ * "All" shows every branch's calendar together.
  */
 export default function AvailabilityCalendar() {
+  const [branch, setBranch] = useState(ALL_BRANCHES);
+  const src = branch === ALL_BRANCHES ? calendarForAllBranches() : calendarForBranch(branch);
+  const scope = branch === ALL_BRANCHES ? "all branches" : `${branch} branch`;
+
   return (
     <section id="availability" aria-labelledby="availability-heading" className="relative z-10 mx-auto max-w-5xl px-5 py-12 md:py-20">
       <div className="mb-6 text-center md:mb-8">
@@ -17,13 +23,15 @@ export default function AvailabilityCalendar() {
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#6b7280]">
           Check the calendar for dates that may already be booked. Availability is confirmed by ParamShots before your booking is finalized.
         </p>
+        <BranchFilter className="mt-6" label="Filter availability by branch" branches={[...DISPLAY_ORDER]} value={branch} onChange={setBranch} />
       </div>
 
-      {CALENDAR_EMBED_URL ? (
+      {src ? (
         <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-sm">
           <iframe
-            src={CALENDAR_EMBED_URL}
-            title="ParamShots booking availability calendar"
+            key={src}
+            src={src}
+            title={`ParamShots booking availability calendar, ${scope}`}
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             className="block h-[520px] w-full border-0 sm:h-[600px]"
@@ -37,9 +45,6 @@ export default function AvailabilityCalendar() {
           </p>
         </div>
       )}
-
-      <div className="mt-6 flex justify-center">
-      </div>
     </section>
   );
 }

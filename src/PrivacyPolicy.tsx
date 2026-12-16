@@ -8,7 +8,8 @@ const collected = [
   ["Emergency contact (family member)", "Their name, phone number and Facebook account, plus a screenshot of your Messenger conversation with them as proof. We use this person only as an emergency or backup contact."],
   ["Verification", "Two IDs, at least one government-issued; a selfie holding your government ID; and a proof of billing (such as an electric, water or internet bill) showing your surname and address, which must match your IDs and your rental form."],
   ["Age", "We rent only to people aged 18 and over, so we check your date of birth on your ID."],
-  ["Rental records", "Phone model, IMEI or serial number, rental dates, condition at handover and return, signed agreement, the list of apps you need during your rental, damage or late return records."],
+  ["Rental records", "Phone model, IMEI or serial number, the branch you booked with, rental dates, condition at handover and return, signed agreement, the list of apps you need during your rental, damage or late return records."],
+  ["Meet-up and delivery details", "The meet-up location and time you agree with us. For deliveries from our Laguna branch (the only branch that delivers), also your delivery address and contact number."],
   ["Payment", "Payment confirmations and reference numbers from GCash, Maya or bank transfer, and records of your refundable security deposit (P2,000) and its return."],
   ["Messages", "Chats, calls and texts with us about your rental, including messages you send us on Messenger."],
   ["Location", "The rented phone's location during the rental period only (see section 6)."],
@@ -83,11 +84,11 @@ export default function PrivacyPolicy() {
 
       <main className="mx-auto max-w-3xl px-5 py-12">
         <h1 className="text-4xl font-extrabold" style={{ fontFamily: "Manrope, sans-serif" }}>Privacy Policy</h1>
-        <p className="mt-2 text-sm text-[#6b7280]">ParamShots · Effective date: March 25, 2026 · Last updated: October 24, 2026</p>
+        <p className="mt-2 text-sm text-[#6b7280]">ParamShots · Effective date: March 25, 2026 · Last updated: December 16, 2026</p>
 
         <Section id="who" title="1. Who we are">
-          <p>ParamShots ("we", "us") rents mobile phones to individuals from our location in Guagua, Pampanga, Philippines. We are responsible for the personal information described in this policy, which we handle in line with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173).</p>
-          <p>Contact for privacy matters: Charito Amio (Business Owner), paramshots@gmail.com, 0906 548 4327, Guagua, Pampanga.</p>
+          <p>ParamShots ("we", "us") rents mobile phones to individuals from our branches: the main branch in Guagua, Pampanga, and other branches in Cabuyao, Laguna and Taguig, Manila, Philippines. We are responsible for the personal information described in this policy, which we handle in line with the Philippine Data Privacy Act of 2012 (Republic Act No. 10173).</p>
+          <p>Contact for privacy matters: Charito Amio (Business Owner), paramshots@gmail.com, 0906 548 4327, Guagua, Pampanga (main branch).</p>
         </Section>
 
         <Section id="collect" title="2. Information we collect">
@@ -101,6 +102,7 @@ export default function PrivacyPolicy() {
             "To confirm your identity and process your rental",
             "To receive payments, and hold and refund deposits",
             "To track, collect and recover rented phones",
+            "To arrange your meet-up or, at our Laguna branch, your delivery",
             "To contact you, or your family member if we cannot reach you, about the rental",
             "To handle damage, loss, theft and overdue returns",
             "To answer your questions and give support",
@@ -118,6 +120,7 @@ export default function PrivacyPolicy() {
           <List items={[
             "Google, which hosts the rental form where you submit your details, under its own privacy policy",
             "Payment services you choose to pay with (GCash, Maya or your bank), who process your payment under their own privacy policies",
+            "Any rider or courier we use for deliveries from our Laguna branch, who only receives what is needed to complete the delivery (your name, contact number and delivery address)",
             "Apple, whose Find My service we use to locate rented phones, under Apple's own privacy policy",
             "The services that host and deliver our website",
             "Police, courts and government agencies, when the law requires it or to report theft or fraud",
@@ -160,7 +163,7 @@ export default function PrivacyPolicy() {
         </Section>
 
         <Section id="contact" title="13. Contact us">
-          <p>ParamShots<br />Guagua, Pampanga, Philippines<br />paramshots@gmail.com · 0949 590 2393</p>
+          <p>ParamShots<br />Main branch: Guagua, Pampanga<br />Other branches: Cabuyao, Laguna · Taguig, Manila<br />paramshots@gmail.com · 0949 590 2393</p>
           <p>If you are unhappy with how we handled your information, you can first contact us. You also have the right to complain to the{" "}
             <a href="https://privacy.gov.ph" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7A0000] underline">National Privacy Commission</a>{" "}
             of the Philippines.

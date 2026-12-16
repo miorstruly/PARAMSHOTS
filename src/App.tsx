@@ -81,7 +81,7 @@ const steps = [
   { num: "02", title: "Wait for Approval", desc: "We’ll review your application" },
   { num: "03", title: "Payment", desc: "To reserve a spot, a 50% down payment (DP) is needed. DP is non-refundable" },
   { num: "04", title: "Confirmation", desc: "Receive your official booking confirmation and downpayment receipt" },
-  { num: "05", title: "Meet Up", desc: "Pick up the phone at the agreed location and time" },
+  { num: "05", title: "Meet Up", desc: "Pick up the phone at the agreed meet-up location and time (Laguna also has delivery)" },
   { num: "06", title: "Return", desc: "Return the phone and accessories safely and on schedule" },
 ];
 
@@ -366,7 +366,7 @@ const faqs: FaqItem[] = [
           <p>The longer you rent, the lower the daily rate:</p>
           <ul className={faqList}>
             <li>
-              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days). An additional ₱300 handling fee applies.
+              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days). A handling fee applies, depending on your meet-up location or delivery.
             </li>
             <li>
               <strong className={strong}>Standard – ₱2,000/day</strong> (3–5 days) | Best Value. Includes everything in Premium, plus priority booking, free handling fee, and extended support hours.
@@ -382,7 +382,7 @@ const faqs: FaqItem[] = [
           <p>Mas mura po ang per-day rate kapag mas matagal ang rental:</p>
           <ul className={faqList}>
             <li>
-              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days). May additional ₱300 handling fee.
+              <strong className={strong}>Premium – ₱2,500/day</strong> (1–2 days). May handling fee po, depende sa meet-up location o delivery.
             </li>
             <li>
               <strong className={strong}>Standard – ₱2,000/day</strong> (3–5 days) – Best Value. Kasama ang lahat ng
@@ -497,7 +497,7 @@ const faqs: FaqItem[] = [
             confirmation and down payment receipt.
           </li>
           <li>
-            <strong className={strong}>Meet-up.</strong> Pick up the phone at the agreed location and time.
+            <strong className={strong}>Meet-up or delivery.</strong> Pick up the phone at the agreed location and time. Delivery is available at our Laguna branch only; Pampanga and Manila are meet-up only.
           </li>
           <li>
             <strong className={strong}>Return.</strong> Return the phone and accessories safely and on schedule.
@@ -522,7 +522,7 @@ const faqs: FaqItem[] = [
             confirmation at receipt ng down payment.
           </li>
           <li>
-            <strong className={strong}>Meet-up.</strong> Kunin ang phone sa napagkasunduang lugar at oras.
+            <strong className={strong}>Meet-up o delivery.</strong> Kunin ang phone sa napagkasunduang lugar at oras. Delivery ay available lang sa Laguna branch; meet-up lang po sa Pampanga at Manila.
           </li>
           <li>
             <strong className={strong}>Return.</strong> Isauli ang phone at accessories nang ligtas at on schedule.
@@ -594,29 +594,29 @@ const faqs: FaqItem[] = [
       tl: "Pwede po ba ang meet-up, at may handling fee po ba?",
     },
     a: {
-      en: "Yes! Meet-up is currently our only pick-up option. A ₱300 handling fee applies to rentals lasting 1–2 days. The handling fee is free for rentals of 3 days or more.",
-      tl: "Opo, meet-up lang po ang available sa ngayon. May additional ₱300 handling fee po para sa 1–2 days na rental. Libre na po ang handling fee kapag 3 days pataas.",
+      en: "Yes! Meet-up is available at all our branches (Pampanga, Laguna and Manila). For rentals lasting 1–2 days, a handling fee applies, depending on your meet-up location or, for Laguna, the delivery. We'll confirm the exact amount when you book. The handling fee is free for rentals of 3 days or more.",
+      tl: "Opo, available po ang meet-up sa lahat ng branch namin (Pampanga, Laguna at Manila). Para sa 1–2 days na rental, may handling fee po, depende sa meet-up location o, sa Laguna, sa delivery. Kokumpirmahin po namin ang exact amount kapag nag-book kayo. Libre na po ang handling fee kapag 3 days pataas.",
     },
   },
   {
     q: { en: "Where can we meet up?", tl: "Saan po ang meet-up place?" },
     a: {
-      en: "We can meet at SM Pampanga, Robinsons, or SM Clark. If another place is more convenient for you, just chat with us and we'll see if it works.",
-      tl: "Pwede po kaming mag-meet sa SM Pampanga, Robinsons, o SM Clark. Kung may ibang lugar po kayong mas convenient, chat lang po kayo at pag-usapan natin kung pwede.",
+      en: "In Pampanga, we can meet at SM Pampanga, Robinsons, or SM Clark. In Laguna and Manila, we'll agree on a convenient meet-up place when you book. If another place is more convenient for you, just chat with us and we'll see if it works.",
+      tl: "Sa Pampanga, pwede po kaming mag-meet sa SM Pampanga, Robinsons, o SM Clark. Sa Laguna at Manila, pag-uusapan po natin ang convenient na meet-up place kapag nag-book kayo. Kung may ibang lugar po kayong mas convenient, chat lang po kayo at pag-usapan natin kung pwede.",
     },
   },
   {
     q: { en: "Can you deliver the phone?", tl: "Pwede po bang ipa-deliver ang phone?" },
     a: {
-      en: "Sorry, delivery isn't available yet. Meet-up is our only option for now. Thank you for understanding!",
-      tl: "Pasensya na po, hindi pa po available ang delivery sa ngayon. Meet-up lang po muna ang option namin. Salamat po sa pang-unawa!",
+      en: "Yes, but only at our Laguna branch. Delivery isn't available for Pampanga and Manila, which are meet-up only. The handling fee depends on the delivery. Thank you for understanding!",
+      tl: "Opo, pero sa Laguna branch lang po available ang delivery. Hindi po available ang delivery sa Pampanga at Manila; meet-up lang po doon. Ang handling fee ay depende po sa delivery. Salamat po sa pang-unawa!",
     },
   },
   {
     q: { en: "Where are you located?", tl: "Saan po kayo located?" },
     a: {
-      en: "We're based in Guagua, Pampanga. For pick-up, we'll meet at the place we agree on.",
-      tl: "Nasa Guagua, Pampanga po kami. Para sa pick-up, mag-meet-up po tayo sa napagkasunduang lugar.",
+      en: "Our main branch is in Guagua, Pampanga. We also have branches in Cabuyao, Laguna and Taguig, Manila. For pick-up, we'll meet at the place we agree on (Laguna also offers delivery).",
+      tl: "Ang main branch po namin ay nasa Guagua, Pampanga. May branch din po kami sa Cabuyao, Laguna at Taguig, Manila. Para sa pick-up, mag-meet-up po tayo sa napagkasunduang lugar (may delivery din po sa Laguna).",
     },
   },
   {
@@ -1753,7 +1753,17 @@ className="group relative flex h-10 w-10 items-center justify-center rounded-ful
                 
                 <span>Phone: 09495902393</span>
                 <span>Email: paramshots@gmail.com</span>
-                <span>Pampanga, Philippines</span>
+                <div className="flex flex-col gap-3 pt-1">
+                  <div>
+                    <span className="block text-[11px] font-bold uppercase tracking-widest text-black/50">Main Branch</span>
+                    <span className="block">Guagua, Pampanga</span>
+                  </div>
+                  <div>
+                    <span className="block text-[11px] font-bold uppercase tracking-widest text-black/50">Other Branches</span>
+                    <span className="block">Cabuyao, Laguna</span>
+                    <span className="block">Taguig, Manila</span>
+                  </div>
+                </div>
                 <SiteButton
                   onClick={openChooser}
                   variant="primary"
@@ -1768,7 +1778,7 @@ className="group relative flex h-10 w-10 items-center justify-center rounded-ful
 
           <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-xs text-black/60">© {new Date().getFullYear()} ParamShots. All rights reserved.</p>
-            <p className="text-xs text-black/60">Kapampangan-First Phone Rental Service</p>
+            <p className="text-xs text-black/60">Phone Rental Service</p>
           </div>
         </div>
       </footer>

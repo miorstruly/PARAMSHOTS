@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import logo from "./assets/logo.png";
 import { useSeo } from "./seo";
 
-const LAST_UPDATED = "October 15, 2026";
+const LAST_UPDATED = "December 16, 2026";
 
 type Section = { title: string; items: string[] };
 
@@ -25,13 +25,16 @@ const SECTIONS: Section[] = [
       "Your booking is confirmed only once you receive our official booking confirmation and your down payment receipt.",
       "A ₱2,000 refundable security deposit is required. It is returned in full after the unit and all accessories have been returned safely and in their original condition.",
       "Rental rates follow the plan that applies to your rental length, as shown in the Pricing section of our website.",
+      "We have three branches: Guagua, Pampanga (main branch), Cabuyao, Laguna, and Taguig, Manila. Choose your branch when you book. Availability is checked per branch.",
+      "A handling fee may apply, depending on the plan shown in the Pricing section. It depends on the meet-up location or, for Laguna deliveries, the delivery. We will tell you the exact amount before you pay your down payment.",
     ],
   },
   {
     title: "Pick-up & Return",
     items: [
-      "Pick-up and return take place at the location and time agreed with ParamShots.",
-      "A signed rental agreement is required upon meet-up.",
+      "Pick-up and return take place at the meet-up location and time agreed with ParamShots.",
+      "Meet-up is available at all branches. Delivery is available at the Laguna branch only. The Pampanga and Manila branches are meet-up only.",
+      "A signed rental agreement is required upon meet-up or delivery.",
       "The unit and all accessories must be returned safely and on schedule. If you need more time, message us before your rental ends so we can check availability, since other clients may have scheduled rentals.",
     ],
   },
