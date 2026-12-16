@@ -55,7 +55,7 @@ const STATS: { value: string; label: string; icon: ReactNode }[] = [
   },
 ];
 
-export default function HeroSection({ bookingUrl }: { bookingUrl: string }) {
+export default function HeroSection({ onBook }: { onBook: () => void }) {
   const n = HERO_WORDS.length;
   // The headline follows the carousel: tick counts up/down by the shortest way round
   const [tick, setTick] = useState(0);
@@ -108,10 +108,9 @@ export default function HeroSection({ bookingUrl }: { bookingUrl: string }) {
         }`}
       >
         <VercelSnapText tick={tick} items={HERO_WORDS} prefix="Need a Phone for" align="center" inline />
-        <a
-          href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={onBook}
           className="group pointer-events-auto inline-flex items-center gap-3 rounded-full bg-[#7A0000] px-7 py-3.5 text-base font-bold text-white shadow-[0_14px_34px_-10px_rgba(122,0,0,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5a0000] hover:shadow-[0_18px_40px_-10px_rgba(122,0,0,0.7)]"
           style={{ fontFamily: "Manrope, sans-serif" }}
         >
@@ -125,7 +124,7 @@ export default function HeroSection({ bookingUrl }: { bookingUrl: string }) {
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
           </svg>
-        </a>
+        </button>
         
       </div>
 

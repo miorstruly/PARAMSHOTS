@@ -4,12 +4,12 @@
 export type Rate = { label: string; minDays: number; maxDays: number | null; dailyRate: number; handlingFee: number };
 
 export type SiteDevice = {
-  key: string;
+  /** The database id, so two units of the same model (even same colour) stay separate cards. */
+  id: string;
   name: string;
   storage: string;
   color: string;
-  /** Every branch that has this exact model, colour and storage. */
-  branches: string[];
+  branch: string | null;
   inclusions: string[];
   rates: Rate[];
 };
@@ -49,28 +49,18 @@ function parseRates(data: unknown): Rate[] {
   return out.sort((a, b) => a.minDays - b.minDays);
 }
 
-/** Active devices from the database. The same model/colour/storage in several branches becomes one entry listing its branches. */
+/** Active devices from the database, one entry per inventory row (each branch's unit is its own card). */
 export function parseDevices(data: unknown): SiteDevice[] {
   if (!Array.isArray(data)) return [];
-  const byKey = new Map<string, SiteDevice>();
+  const out: SiteDevice[] = [];
   for (const d of data) {
     if (!isObj(d)) continue;
-    const name = str(d.device_name, 80), storage = str(d.storage, 20), color = str(d.color, 40);
-    if (!name || !storage || !color) continue;
-    const key = `${modelKey(name)}|${modelKey(storage)}|${modelKey(color)}`;
-    const branch = str(d.branch, 80);
+    const id = str(d.id, 60), name = str(d.device_name, 80), storage = str(d.storage, 20), color = str(d.color, 40);
+    if (!id || !name || !storage || !color) continue;
     const inclusions = Array.isArray(d.inclusions) ? d.inclusions.map((x) => str(x, 80)).filter(Boolean) : [];
-    const rates = parseRates(d.rates);
-    const cur = byKey.get(key);
-    if (!cur) {
-      byKey.set(key, { key, name, storage, color, branches: branch ? [branch] : [], inclusions: Array.from(new Set(inclusions)), rates });
-      continue;
-    }
-    if (branch && !cur.branches.includes(branch)) cur.branches.push(branch);
-    for (const i of inclusions) if (!cur.inclusions.includes(i)) cur.inclusions.push(i);
-    if (cur.rates.length === 0) cur.rates = rates;
+    out.push({ id, name, storage, color, branch: str(d.branch, 80) || null, inclusions: Array.from(new Set(inclusions)), rates: parseRates(d.rates) });
   }
-  return Array.from(byKey.values());
+  return out;
 }
 
 /** Reviews an admin marked "show on website". `photoBase` is the public URL of the review-photos bucket. */

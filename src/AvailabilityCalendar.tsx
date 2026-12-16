@@ -6,7 +6,7 @@ import SiteButton from "./SiteButton";
  * Shows the public Google Calendar when VITE_GOOGLE_CALENDAR_EMBED_URL is configured;
  * otherwise displays a helpful setup message instead of hiding the section.
  */
-export default function AvailabilityCalendar({ bookingUrl }: { bookingUrl: string }) {
+export default function AvailabilityCalendar() {
   return (
     <section id="availability" aria-labelledby="availability-heading" className="relative z-10 mx-auto max-w-5xl px-5 py-12 md:py-20">
       <div className="mb-6 text-center md:mb-8">

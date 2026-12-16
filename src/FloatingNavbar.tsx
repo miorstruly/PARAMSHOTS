@@ -19,7 +19,7 @@ export type FloatingNavbarProps = {
   /** Navigation links. Each link can optionally have children for a dropdown. */
   links?: NavLink[];
   /** CTA button on the right. Slides in once the user scrolls past ctaThreshold. */
-  cta?: { label: string; href: string };
+  cta?: { label: string; href?: string; /** When set, the button runs this instead of following href. */ onClick?: () => void };
   /** Scroll distance in pixels before the CTA button appears. */
   ctaThreshold?: number;
   /** Additional className for the outer wrapper. */
@@ -154,8 +154,9 @@ export function FloatingNavbar({
                 aria-hidden={!showCta}
               >
                 <a
-                  href={cta.href}
-                  {...externalProps(cta.href)}
+                  href={cta.href ?? "#"}
+                  {...(cta.href ? externalProps(cta.href) : {})}
+                  onClick={cta.onClick ? (e) => { e.preventDefault(); cta.onClick?.(); } : undefined}
                   tabIndex={showCta ? 0 : -1}
                   className="inline-flex items-center whitespace-nowrap rounded-full bg-[#7A0000] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5a0000]"
                 >
@@ -264,9 +265,9 @@ export function FloatingNavbar({
 
             {cta && (
               <a
-                href={cta.href}
-                {...externalProps(cta.href)}
-                onClick={closeMobile}
+                href={cta.href ?? "#"}
+                {...(cta.href ? externalProps(cta.href) : {})}
+                onClick={(e) => { if (cta.onClick) { e.preventDefault(); cta.onClick(); } closeMobile(); }}
                 className="mt-8 block rounded-2xl bg-[#7A0000] px-5 py-4 text-center text-base font-semibold text-white transition-colors hover:bg-[#5a0000]"
               >
                 {cta.label}

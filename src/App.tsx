@@ -27,6 +27,8 @@ import AvailabilityCalendar from "./AvailabilityCalendar";
 import type { Concert } from "./api";
 import { usePublicData } from "./usePublicData";
 import { metaFor } from "./deviceMeta";
+import { BookingChooserProvider, useBookingChooser } from "./BookingChooser";
+import { formUrlFor } from "./branches";
 import MessengerButton from "./MessengerButton";
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./seo";
 import concert2 from "./assets/concert-2.jpg";
@@ -57,8 +59,6 @@ import concert24 from "./assets/concert-24.jpg";
 import concert25 from "./assets/concert-25.jpg";
 import concert26 from "./assets/concert-26.jpg";
 import concert27 from "./assets/concert-27.png";
-
-const BOOKING_URL = "https://forms.gle/xHEx2SGExf2bYBoQ6";
 
 const requirements = [
   { icon: "id", title: "Valid Government ID", desc: "Two (2) valid IDs, at least one of which is government-issued. A selfie with your government ID is important." },
@@ -1044,6 +1044,7 @@ const [concerts] = useState<Concert[]>(() => {
 });
 const isCompact = useCompactTouch();
 const { devices, plans, reviews } = usePublicData();
+const openChooser = useBookingChooser();
 const [carouselRef, carouselW] = useElementWidth<HTMLDivElement>();
 const touchStartX = useRef<number | null>(null);
 // Carousel geometry, computed from the real width of the carousel
@@ -1076,12 +1077,12 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
           </a>
         }
         links={NAV_LINKS}
-        cta={{ label: "Book Now", href: BOOKING_URL }}
+        cta={{ label: "Book Now", onClick: openChooser }}
       />
 
       {/* HERO: edit the words, photos and timing in src/heroSlides.ts */}
       <ScrollSection variant="exit">
-        <HeroSection bookingUrl={BOOKING_URL} />
+        <HeroSection onBook={openChooser} />
       </ScrollSection>
 
       {/* PRICING */}
@@ -1355,13 +1356,14 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
             <h2 className="text-4xl font-extrabold mt-2" style={{ fontFamily: "Manrope, sans-serif" }}>Flagship Phones,<br />Ready to Rent</h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {devices.status !== "ready" || devices.data.length === 0 ? (
               <DataNotice state={devices.status} empty="No phones are available to book right now. Please check back soon." />
             ) : devices.data.map((phone) => {
-              const meta = metaFor(phone.name);
+              const meta = metaFor(phone.name, phone.color);
+              const formUrl = formUrlFor(phone.branch);
               return (
-              <div key={phone.key} className="rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
+              <div key={phone.id} className="rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
                 <div className="relative aspect-[4/3] bg-gray-50 overflow-hidden">
                   <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" />
                   {meta.badge && (
@@ -1374,10 +1376,10 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                   <div className="mb-1">
                     <h3 className="text-xl font-bold" style={{ fontFamily: "Manrope, sans-serif" }}>{phone.name}</h3>
                     <p className="text-sm text-[#6b7280]">{phone.storage} · {phone.color}</p>
-                    {phone.branches.length > 0 && <p className="mt-0.5 text-xs text-[#9ca3af]">Available at {phone.branches.join(", ")}</p>}
+                    {phone.branch && <p className="mt-0.5 text-xs text-[#9ca3af]">{phone.branch} branch</p>}
                   </div>
 
-                  <div className={meta.cameras.length > 0 ? "grid grid-cols-3 gap-3 my-5" : "my-2"}>
+                  <div className={meta.cameras.length > 0 ? "grid grid-cols-3 lg:grid-cols-1 gap-3 lg:gap-2 my-5" : "my-2"}>
                     {meta.cameras.map((s) => (
                       <div key={s} className="text-xs text-[#4b5563] bg-[#f9fafb] rounded-lg px-3 py-2 border border-[#f3f4f6]">{s}</div>
                     ))}
@@ -1399,16 +1401,15 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                   </div>
                   )}
 
-                  <SiteButton
-                    as="a"
-                    href={BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="primary"
-                    full
-                  >
-                    Book This Phone
-                  </SiteButton>
+                  {formUrl ? (
+                    <SiteButton as="a" href={formUrl} target="_blank" rel="noopener noreferrer" variant="primary" full>
+                      Book This Phone
+                    </SiteButton>
+                  ) : (
+                    <SiteButton onClick={openChooser} variant="primary" full>
+                      Book This Phone
+                    </SiteButton>
+                  )}
                 </div>
               </div>
               );
@@ -1419,7 +1420,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
 
 
       {/* AVAILABILITY — displayed on the landing page */}
-      <AvailabilityCalendar bookingUrl={BOOKING_URL} />
+      <AvailabilityCalendar />
 
       {/* REQUIREMENTS */}
       <section id="requirements" className="relative isolate py-10 md:py-20">
@@ -1502,9 +1503,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
 
     {/* Animated stepper */}
     <Stepper
-      onFinalStepCompleted={() =>
-        window.open(BOOKING_URL, "_blank", "noopener,noreferrer")
-      }
+      onFinalStepCompleted={openChooser}
       backButtonText="Previous"
       nextButtonText="Next"
       finalButtonText="Book Now"
@@ -1731,10 +1730,7 @@ className="group relative flex h-10 w-10 items-center justify-center rounded-ful
                 <span>Email: paramshots@gmail.com</span>
                 <span>Pampanga, Philippines</span>
                 <SiteButton
-                  as="a"
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={openChooser}
                   variant="primary"
                   size="sm"
                   style={{ marginTop: 8, width: "fit-content" }}
@@ -2070,6 +2066,7 @@ function TransferPage() {
 }
 
 function NotFoundPage() {
+  const openChooser = useBookingChooser();
   useSeo({
     title: "Page not found | ParamShots",
     description: "This page could not be found. Head back to ParamShots to rent a flagship phone in Pampanga.",
@@ -2113,7 +2110,7 @@ function NotFoundPage() {
           <SiteButton as={Link} to="/" variant="primary">
             Back to Home
           </SiteButton>
-          <SiteButton as="a" href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="outline">
+          <SiteButton onClick={openChooser} variant="outline">
             Book Now
           </SiteButton>
         </div>
@@ -2138,6 +2135,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
+      <BookingChooserProvider>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -2146,6 +2144,7 @@ export default function App() {
         <Route path="/transfer" element={<TransferPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </BookingChooserProvider>
     </BrowserRouter>
   );
 }
