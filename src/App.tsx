@@ -28,7 +28,8 @@ import type { Concert } from "./api";
 import { usePublicData } from "./usePublicData";
 import { metaFor } from "./deviceMeta";
 import { BookingChooserProvider, useBookingChooser } from "./BookingChooser";
-import { formUrlFor } from "./branches";
+import { BRANCHES, formUrlFor } from "./branches";
+import { ALL_BRANCHES, BranchFilter, branchOptions } from "./BranchFilter";
 import MessengerButton from "./MessengerButton";
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./seo";
 import concert2 from "./assets/concert-2.jpg";
@@ -1033,6 +1034,8 @@ useSeo({
   description: DEFAULT_DESCRIPTION,
   path: "/",
 });
+const [phoneBranch, setPhoneBranch] = useState(ALL_BRANCHES);
+const [reviewBranch, setReviewBranch] = useState(ALL_BRANCHES);
 const [featuredIndex, setFeaturedIndex] = useState(0);
 const [featuredPaused, setFeaturedPaused] = useState(false);
 const [concerts] = useState<Concert[]>(() => {
@@ -1044,6 +1047,7 @@ const [concerts] = useState<Concert[]>(() => {
 });
 const isCompact = useCompactTouch();
 const { devices, plans, reviews } = usePublicData();
+const filteredReviews = reviews.status === "ready" ? reviews.data.filter((r) => reviewBranch === ALL_BRANCHES || r.role.trim() === reviewBranch) : [];
 const openChooser = useBookingChooser();
 const [carouselRef, carouselW] = useElementWidth<HTMLDivElement>();
 const touchStartX = useRef<number | null>(null);
@@ -1351,28 +1355,40 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
       {/* PHONES */}
       <section id="phones" className="relative z-10 py-10 md:py-20">
         <div className="max-w-6xl mx-auto px-5">
-          <div className="mb-6 md:mb-12">
-            <span className="text-xs font-semibold tracking-widest text-[#7A0000] uppercase">Our Devices</span>
-            <h2 className="text-4xl font-extrabold mt-2" style={{ fontFamily: "Manrope, sans-serif" }}>Flagship Phones,<br />Ready to Rent</h2>
+          <div className="mb-6 flex flex-col gap-5 md:mb-12 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <span className="text-xs font-semibold tracking-widest text-[#7A0000] uppercase">Our Devices</span>
+              <h2 className="text-4xl font-extrabold mt-2" style={{ fontFamily: "Manrope, sans-serif" }}>Flagship Phones,<br />Ready to Rent</h2>
+            </div>
+            {/* Branch filter: sits at the top right, above the 3rd phone card */}
+            {devices.status === "ready" && (
+              <BranchFilter
+                label="Filter phones by branch"
+                branches={branchOptions(devices.data.map((d) => d.branch), BRANCHES.map((b) => b.name))}
+                value={phoneBranch}
+                onChange={setPhoneBranch}
+              />
+            )}
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {devices.status !== "ready" || devices.data.length === 0 ? (
               <DataNotice state={devices.status} empty="No phones are available to book right now. Please check back soon." />
-            ) : devices.data.map((phone) => {
+            ) : devices.data.filter((d) => phoneBranch === ALL_BRANCHES || (d.branch ?? "").trim() === phoneBranch).map((phone) => {
               const meta = metaFor(phone.name, phone.color);
               const formUrl = formUrlFor(phone.branch);
               return (
-              <div key={phone.id} className="rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
-                <div className="relative aspect-[4/3] bg-gray-50 overflow-hidden">
-                  <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" />
+              <div key={phone.id} className="flex h-full flex-col rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
+                {/* Every photo gets the same fixed-height frame, so all cards line up */}
+                <div className="relative h-64 shrink-0 bg-white overflow-hidden sm:h-72">
+                  <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="h-full w-full object-contain object-center p-4 group-hover:scale-105 transition-transform duration-500" />
                   {meta.badge && (
                     <span className="absolute top-3 left-3 bg-[#7A0000] text-white text-xs font-semibold px-3 py-1 rounded-full">
                       {meta.badge}
                     </span>
                   )}
                 </div>
-                <div className="p-6">
+                <div className="flex flex-1 flex-col p-6">
                   <div className="mb-1">
                     <h3 className="text-xl font-bold" style={{ fontFamily: "Manrope, sans-serif" }}>{phone.name}</h3>
                     <p className="text-sm text-[#6b7280]">{phone.storage} · {phone.color}</p>
@@ -1401,6 +1417,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                   </div>
                   )}
 
+                  <div className="mt-auto">
                   {formUrl ? (
                     <SiteButton as="a" href={formUrl} target="_blank" rel="noopener noreferrer" variant="primary" full>
                       Book This Phone
@@ -1410,6 +1427,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                       Book This Phone
                     </SiteButton>
                   )}
+                  </div>
                 </div>
               </div>
               );
@@ -1553,18 +1571,24 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
         What Renters Say
       </h2>
 
-      <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#6b7280] sm:text-base">
-        Real experiences from people who trusted ParamShots for their next
-        adventure.
-      </p>
+      <BranchFilter
+        className="mt-6"
+        label="Filter reviews by branch"
+        branches={reviews.status === "ready" ? branchOptions(reviews.data.map((r) => r.role), BRANCHES.map((b) => b.name), ["ParamShots renter"]) : []}
+        value={reviewBranch}
+        onChange={setReviewBranch}
+      />
     </div>
 
   </div>
 
   {/* Momentum Ring: Instagram-style reviews on a 3D ring that blurs as it spins and clicks into place */}
   {reviews.status === "ready" && reviews.data.length > 0 ? (
+  filteredReviews.length > 0 ? (
   <ReviewsMomentumRing
-    reviews={reviews.data}
+    key={reviewBranch}
+    reviews={filteredReviews}
+    interval={1.5}
     outro={
       <>
         Loved your rental?{" "}
@@ -1572,6 +1596,11 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
       </>
     }
   />
+  ) : (
+    <div className="mx-auto max-w-6xl px-5 py-16 text-center text-sm text-[#6b7280]" style={{ minHeight: "16rem" }}>
+      No reviews for this branch yet.
+    </div>
+  )
   ) : (
     <div className="mx-auto max-w-6xl px-5 py-16 text-center text-sm text-[#6b7280]" style={{ minHeight: "16rem" }}>
       {reviews.status === "ready" ? "Renter reviews are coming soon." : ""}
