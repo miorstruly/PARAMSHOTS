@@ -28,7 +28,7 @@ import type { Concert } from "./api";
 import { usePublicData } from "./usePublicData";
 import { metaFor } from "./deviceMeta";
 import { BookingChooserProvider, useBookingChooser } from "./BookingChooser";
-import { BRANCHES, formUrlFor } from "./branches";
+import { DISPLAY_ORDER, branchLabel, displayRank, formUrlFor } from "./branches";
 import { ALL_BRANCHES, BranchFilter, branchOptions } from "./BranchFilter";
 import MessengerButton from "./MessengerButton";
 import { useSeo, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "./seo";
@@ -1364,7 +1364,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
             {devices.status === "ready" && (
               <BranchFilter
                 label="Filter phones by branch"
-                branches={branchOptions(devices.data.map((d) => d.branch), BRANCHES.map((b) => b.name))}
+                branches={branchOptions(devices.data.map((d) => d.branch), DISPLAY_ORDER)}
                 value={phoneBranch}
                 onChange={setPhoneBranch}
               />
@@ -1374,14 +1374,15 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {devices.status !== "ready" || devices.data.length === 0 ? (
               <DataNotice state={devices.status} empty="No phones are available to book right now. Please check back soon." />
-            ) : devices.data.filter((d) => phoneBranch === ALL_BRANCHES || (d.branch ?? "").trim() === phoneBranch).map((phone) => {
+            ) : devices.data.filter((d) => phoneBranch === ALL_BRANCHES || (d.branch ?? "").trim() === phoneBranch).sort((a, b) => displayRank(a.branch) - displayRank(b.branch)).map((phone) => {
               const meta = metaFor(phone.name, phone.color);
               const formUrl = formUrlFor(phone.branch);
+              const bookLabel = branchLabel(phone.branch) ? `Book in ${branchLabel(phone.branch)}` : "Book This Phone";
               return (
               <div key={phone.id} className="flex h-full flex-col rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
                 {/* Every photo gets the same fixed-height frame, so all cards line up */}
-                <div className="relative h-64 shrink-0 bg-white overflow-hidden sm:h-72">
-                  <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="h-full w-full object-contain object-center p-4 group-hover:scale-105 transition-transform duration-500" />
+                <div className="relative aspect-[4/3] shrink-0 bg-white overflow-hidden">
+                  <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                   {meta.badge && (
                     <span className="absolute top-3 left-3 bg-[#7A0000] text-white text-xs font-semibold px-3 py-1 rounded-full">
                       {meta.badge}
@@ -1395,11 +1396,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                     {phone.branch && <p className="mt-0.5 text-xs text-[#9ca3af]">{phone.branch} branch</p>}
                   </div>
 
-                  <div className={meta.cameras.length > 0 ? "grid grid-cols-3 lg:grid-cols-1 gap-3 lg:gap-2 my-5" : "my-2"}>
-                    {meta.cameras.map((s) => (
-                      <div key={s} className="text-xs text-[#4b5563] bg-[#f9fafb] rounded-lg px-3 py-2 border border-[#f3f4f6]">{s}</div>
-                    ))}
-                  </div>
+                  <div className="my-4" />
 
                   {phone.inclusions.length > 0 && (
                   <div className="mb-5 flex flex-col gap-1.5">
@@ -1420,11 +1417,11 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
                   <div className="mt-auto">
                   {formUrl ? (
                     <SiteButton as="a" href={formUrl} target="_blank" rel="noopener noreferrer" variant="primary" full>
-                      Book This Phone
+                      {bookLabel}
                     </SiteButton>
                   ) : (
                     <SiteButton onClick={openChooser} variant="primary" full>
-                      Book This Phone
+                      {bookLabel}
                     </SiteButton>
                   )}
                   </div>
@@ -1574,7 +1571,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
       <BranchFilter
         className="mt-6"
         label="Filter reviews by branch"
-        branches={reviews.status === "ready" ? branchOptions(reviews.data.map((r) => r.role), BRANCHES.map((b) => b.name), ["ParamShots renter"]) : []}
+        branches={reviews.status === "ready" ? branchOptions(reviews.data.map((r) => r.role), DISPLAY_ORDER, ["ParamShots renter"]) : []}
         value={reviewBranch}
         onChange={setReviewBranch}
       />

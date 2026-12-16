@@ -1,8 +1,9 @@
 // Look and feel for each phone model. The database holds the name, colour, storage, branch, inclusions and rates;
 // the photos and camera/spec chips below are not stored there. A NEW model works without an entry (generic photo, no chips);
 // add one here to give it its own photo and chips.
-import ip17pm from "./assets/ip17pm.webp";
-import deepBlue from "./assets/deep blue.jpg";
+// All phone photos are the same size (1200x900, phone centred on white) so the cards line up. Keep new photos in that format.
+import ip17pm from "./assets/phone-silver.webp";
+import deepBlue from "./assets/phone-deep-blue.webp";
 import heroBg from "./assets/hero-bg.jpg";
 import { modelKey } from "./publicData";
 
