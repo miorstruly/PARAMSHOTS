@@ -1093,7 +1093,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
       <FloatingNavbar
         logo={
           <a href="#" className="flex items-center">
-            <img src={logo} alt="ParamShots - Pampanga Phone for Rent" className="h-11 w-auto md:h-12" />
+            <img src={logo} alt="ParamShots - Phone Rental" className="h-11 w-auto md:h-12" />
           </a>
         }
         links={NAV_LINKS}
@@ -1393,7 +1393,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
               <div key={phone.id} className="flex h-full flex-col rounded-2xl border border-[#e5e7eb] overflow-hidden bg-white hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
                 {/* Every photo gets the same fixed-height frame, so all cards line up */}
                 <div className="relative aspect-[4/3] shrink-0 bg-white overflow-hidden">
-                  <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in Pampanga`} loading="lazy" decoding="async" className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                  <img src={meta.image} alt={`${phone.name} ${phone.storage} in ${phone.color}, available for rent in the Philippines`} loading="lazy" decoding="async" className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                   {meta.badge && (
                     <span className="absolute top-3 left-3 bg-[#7A0000] text-white text-xs font-semibold px-3 py-1 rounded-full">
                       {meta.badge}
@@ -1692,7 +1692,7 @@ const stageH = Math.round(cardH * 1.05 + 36 + 24);
               <div className="flex items-center gap-3 mb-3">
                 <img
                   src={logo}
-                  alt="ParamShots - Pampanga Phone for Rent"
+                  alt="ParamShots - Phone Rental"
                   className="w-32 h-auto object-contain"
                 />
               </div>
@@ -1916,7 +1916,7 @@ function TransferPage() {
       <header className="border-b border-black/5 bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Link to="/">
-            <img src={logo} alt="ParamShots - Pampanga Phone for Rent" className="h-10 w-auto md:h-12" />
+            <img src={logo} alt="ParamShots - Phone Rental" className="h-10 w-auto md:h-12" />
           </Link>
           <Link to="/" className="text-sm font-semibold text-[#7A0000] hover:underline">
             ← Back to Home
@@ -2115,7 +2115,7 @@ function NotFoundPage() {
   const openChooser = useBookingChooser();
   useSeo({
     title: "Page not found | ParamShots",
-    description: "This page could not be found. Head back to ParamShots to rent a flagship phone in Pampanga.",
+    description: "This page could not be found. Head back to ParamShots to rent a flagship phone in the Philippines.",
     path: typeof window === "undefined" ? "/" : window.location.pathname,
     noindex: true,
   });
@@ -2129,7 +2129,7 @@ function NotFoundPage() {
 
       <div className="relative z-10 flex flex-col items-center">
         <Link to="/">
-          <img src={logo} alt="ParamShots - Pampanga Phone for Rent" className="h-14 w-auto md:h-16" />
+          <img src={logo} alt="ParamShots - Phone Rental" className="h-14 w-auto md:h-16" />
         </Link>
 
         <span className="mt-10 text-xs font-semibold uppercase tracking-widest text-[#7A0000]">

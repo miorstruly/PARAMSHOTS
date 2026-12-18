@@ -10,20 +10,20 @@ export const SITE_NAME = "ParamShots";
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? "").trim().replace(/\/+$/, "");
 
 /** Share image, 1200x630. Lives in /public so it keeps a stable address. */
-export const OG_IMAGE_PATH = "/og-image.jpg";
+export const OG_IMAGE_PATH = "/og-image-v3.jpg";
 
 /** Describes the share image for screen readers and link previews. */
 export const OG_IMAGE_ALT =
-  "ParamShots logo over an aerial view of a packed concert stadium. Rent a flagship iPhone for concerts, travel and events in Pampanga.";
+  "ParamShots logo over an aerial view of a packed concert stadium. Rent a flagship iPhone for concerts, travel and events in the Philippines.";
 
 /**
  * Home page defaults. Use these in App.tsx (useSeo) and keep index.html in sync,
  * so the static HTML and the JavaScript version always say the same thing.
  * Title: 37 characters (limit about 60). Description: about 135 characters (limit about 160).
  */
-export const DEFAULT_TITLE = "Phone Rental in Pampanga | ParamShots";
+export const DEFAULT_TITLE = "Phone Rental in the Philippines | ParamShots";
 export const DEFAULT_DESCRIPTION =
-  "Rent an iPhone 17 Pro Max in Pampanga for concerts, travel, weddings and content creation. Clear daily rates and easy online booking.";
+  "Rent an iPhone 17 Pro Max in the Philippines for concerts, travel, weddings and content creation. Clear daily rates and easy online booking.";
 
 export type SeoOptions = {
   /** Page title. Keep it under about 60 characters. */

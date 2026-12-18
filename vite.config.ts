@@ -23,18 +23,18 @@ function siteSeo(siteUrl: string): Plugin {
         tags.push(
           { tag: 'link', attrs: { rel: 'canonical', href: `${site}/` }, injectTo: 'head' },
           { tag: 'meta', attrs: { property: 'og:url', content: `${site}/` }, injectTo: 'head' },
-          { tag: 'meta', attrs: { property: 'og:image', content: `${site}/og-image.jpg` }, injectTo: 'head' },
-          { tag: 'meta', attrs: { name: 'twitter:image', content: `${site}/og-image.jpg` }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:image', content: `${site}/og-image-v3.jpg` }, injectTo: 'head' },
+          { tag: 'meta', attrs: { name: 'twitter:image', content: `${site}/og-image-v3.jpg` }, injectTo: 'head' },
         )
       }
       const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
         name: 'ParamShots',
-        alternateName: 'ParamShots Pampanga Phone for Rent',
+        alternateName: 'ParamShots Phone Rental',
         description:
-          'Phone rental service in Pampanga, Philippines. Rent a flagship iPhone 17 Pro Max for concerts, travel, weddings and content creation.',
-        ...(site ? { url: `${site}/`, logo: `${site}/apple-touch-icon.png`, image: `${site}/og-image.jpg` } : {}),
+          'Phone rental service in the Philippines. Rent a flagship iPhone 17 Pro Max for concerts, travel, weddings and content creation.',
+        ...(site ? { url: `${site}/`, logo: `${site}/apple-touch-icon.png`, image: `${site}/og-image-v3.jpg` } : {}),
         email: 'paramshots@gmail.com',
         telephone: '+63 906 548 4327',
         priceRange: '₱1,500–₱2,500 per day',
@@ -44,7 +44,7 @@ function siteSeo(siteUrl: string): Plugin {
           addressRegion: 'Pampanga',
           addressCountry: 'PH',
         },
-        areaServed: { '@type': 'AdministrativeArea', name: 'Pampanga' },
+        areaServed: { '@type': 'Country', name: 'Philippines' },
         sameAs: ['https://www.facebook.com/profile.php?id=61578515921428'],
       }
       tags.push({

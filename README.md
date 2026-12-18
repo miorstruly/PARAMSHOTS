@@ -49,5 +49,5 @@ GitHub Actions runs the same three checks on every push and pull request (`.gith
 - `src/App.tsx` — page content, pricing, FAQ, concerts (each concert can have an `imageAlt` description).
 - `src/seo.ts` and `index.html` — page titles, descriptions and share tags. `vite.config.ts` adds the address-based SEO items.
 - `src/heroSlides.ts` — hero photos, words and alt text. Images are WebP in `src/assets`.
-- `public/og-image.jpg` — 1200×630 image shown when the link is shared.
+- `public/og-image-v3.jpg` — 1200×630 image shown when the link is shared. If you replace it, give the new file a new name (e.g. `og-image-v4.jpg`) so Facebook and Messenger fetch the new picture instead of an old cached one.
 - `src/config.ts` — optional Google Calendar embed URL.
